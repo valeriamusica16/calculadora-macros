@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calcula tus calorías diarias y tus macronutrientes (proteína, grasas y carbohidratos) en segundos. Funciona sin conexión.">
+<meta name="theme-color" content="#3f4930">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Calculadora de macros</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="contenedor">
+  <header>
+    <h1>Calculadora de macros</h1>
+    <p class="subtitulo">Tus calorías y gramos diarios en segundos.</p>
+  </header>
+
+  <form id="formulario" novalidate>
+    <div class="campo">
+      <label for="sexo">Sexo</label>
+      <select id="sexo" name="sexo">
+        <option value="mujer">Mujer</option>
+        <option value="hombre">Hombre</option>
+      </select>
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="edad">Edad (años)</label>
+        <input id="edad" name="edad" type="number" min="14" max="90" inputmode="numeric" required>
+      </div>
+      <div class="campo">
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" name="peso" type="number" min="30" max="250" step="0.1" inputmode="decimal" required>
+      </div>
+      <div class="campo">
+        <label for="altura">Altura (cm)</label>
+        <input id="altura" name="altura" type="number" min="120" max="230" inputmode="numeric" required>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="actividad">Nivel de actividad</label>
+      <select id="actividad" name="actividad">
+        <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+        <option value="1.375">Ligero (1 a 3 días por semana)</option>
+        <option value="1.55">Moderado (3 a 5 días por semana)</option>
+        <option value="1.725">Intenso (6 a 7 días por semana)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="objetivo">Objetivo</label>
+      <select id="objetivo" name="objetivo">
+        <option value="0">Mantener peso</option>
+        <option value="-0.2">Perder grasa (−20 %)</option>
+        <option value="0.1">Ganar músculo (+10 %)</option>
+      </select>
+    </div>
+
+    <button type="submit" class="boton">Calcular</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="resultado" class="resultado" hidden aria-live="polite">
+    <div class="calorias">
+      <span class="etiqueta">Calorías al día</span>
+      <strong id="kcal">0</strong>
+    </div>
+    <div class="macros">
+      <article>
+        <span class="etiqueta">Proteína</span>
+        <strong id="proteina">0 g</strong>
+      </article>
+      <article>
+        <span class="etiqueta">Carbohidratos</span>
+        <strong id="carbohidratos">0 g</strong>
+      </article>
+      <article>
+        <span class="etiqueta">Grasas</span>
+        <strong id="grasas">0 g</strong>
+      </article>
+    </div>
+    <p class="nota">Cálculo orientativo con la fórmula Mifflin-St Jeor. Para un plan personalizado, consulta con un profesional de la salud.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

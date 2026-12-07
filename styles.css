@@ -1,0 +1,153 @@
+:root {
+  --oliva: #3f4930;
+  --salvia: #667758;
+  --crema: #f8f6f2;
+  --carbon: #1d1b16;
+  --linea: #e6e0d7;
+  --rojo: #9b3b2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--carbon);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  color: var(--oliva);
+}
+
+.subtitulo {
+  margin: 0 0 24px;
+  color: var(--salvia);
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+label,
+.etiqueta {
+  font-size: 0.85rem;
+  color: var(--salvia);
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #91a77b;
+  outline-offset: 2px;
+}
+
+.boton {
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--oliva);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--salvia);
+}
+
+.error {
+  margin: 0;
+  color: var(--rojo);
+  font-size: 0.9rem;
+}
+
+.resultado {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.resultado[hidden],
+.error[hidden] {
+  display: none;
+}
+
+.calorias,
+.macros article {
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.calorias strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--oliva);
+}
+
+.macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.macros article strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--salvia);
+}
+
+@media (max-width: 480px) {
+  .fila,
+  .macros {
+    grid-template-columns: 1fr;
+  }
+}
